@@ -1,3 +1,4 @@
+import {arrayToObject} from '@augment-vir/common';
 import {type GitRepo} from '@review-vir/adapter-core';
 import {parseUrl} from 'url-vir';
 import {type AllServiceGitData} from './all-adapters.js';
@@ -13,17 +14,23 @@ export function getRepoLabel(repoHtmlUrl: string): string {
 
 /** Every repo that any loaded pull request targets, deduplicated by HTML URL. */
 export function listKnownRepos(allData: Readonly<AllServiceGitData>): GitRepo[] {
-    const reposByUrl = new Map<string, GitRepo>();
-
-    Object.values(allData)
+    const pullRequests = Object.values(allData)
         .flat()
-        .flatMap((entry) => entry.pullRequests)
-        .forEach((pullRequest) => {
-            const repo = pullRequest.branches.targetBranch.repo;
-            if (!reposByUrl.has(repo.htmlUrl)) {
-                reposByUrl.set(repo.htmlUrl, repo);
-            }
-        });
+        .flatMap((entry) => entry.pullRequests);
 
-    return [...reposByUrl.values()];
+    return Object.values(
+        arrayToObject(
+            pullRequests,
+            (pullRequest) => {
+                const repo = pullRequest.branches.targetBranch.repo;
+                return {
+                    key: repo.htmlUrl,
+                    value: repo,
+                };
+            },
+            {
+                useRequired: true,
+            },
+        ),
+    );
 }

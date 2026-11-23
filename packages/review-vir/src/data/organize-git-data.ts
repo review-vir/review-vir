@@ -6,12 +6,11 @@ export function organizeGitData(
     allData: Readonly<AllServiceGitData>,
     hiddenRepos: ReadonlyArray<string>,
 ): PullRequestsByOwner {
-    const hiddenRepoSet = new Set(hiddenRepos);
     const allPullRequests = Object.values(allData)
         .flat()
         .flatMap((entry) => entry.pullRequests)
         .filter(
-            (pullRequest) => !hiddenRepoSet.has(pullRequest.branches.targetBranch.repo.htmlUrl),
+            (pullRequest) => !hiddenRepos.includes(pullRequest.branches.targetBranch.repo.htmlUrl),
         );
 
     return organizePullRequests(allPullRequests);

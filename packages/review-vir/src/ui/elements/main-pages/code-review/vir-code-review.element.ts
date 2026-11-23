@@ -1,3 +1,4 @@
+import {check} from '@augment-vir/assert';
 import {omitObjectKeys} from '@augment-vir/common';
 import {
     countChainedPullRequests,
@@ -119,7 +120,10 @@ export const VirCodeReview = defineElement<{
             gitLoader: undefined as GitDataLoader | undefined,
             errorMessage: undefined as string | undefined,
             pausedAdapters: {} as Partial<Record<GitServiceName, PausedAdapter>>,
-            data: undefined as undefined | Readonly<AllServiceGitData>,
+            data: undefined as undefined | PullRequestsByOwner,
+            /** Kept so a change to `hiddenRepos` can re-organize without waiting for an update. */
+            rawData: undefined as undefined | Readonly<AllServiceGitData>,
+            organizedHiddenRepos: [] as ReadonlyArray<string>,
             updateTime: undefined as undefined | FullDate,
             isUpdating: true,
             showCopiedSuccess: false,
@@ -156,10 +160,9 @@ export const VirCodeReview = defineElement<{
         gitLoader.listen(GitDataUpdated, (event) => {
             updateState({
                 isUpdating: Object.values(gitLoader.updatesInProgress).includes(true),
-                /** Copy since the loader mutates and re-dispatches the same object. */
-                data: {
-                    ...event.detail.data,
-                },
+                data: organizeGitData(event.detail.data, inputs.hiddenRepos),
+                rawData: event.detail.data,
+                organizedHiddenRepos: inputs.hiddenRepos,
                 updateTime: getEarliestUpdateTime(event.detail.data),
             });
         });
@@ -179,10 +182,19 @@ export const VirCodeReview = defineElement<{
         });
     },
     render({state, inputs, dispatch, updateState}) {
+        if (state.rawData && !check.jsonEquals(inputs.hiddenRepos, state.organizedHiddenRepos)) {
+            updateState({
+                data: organizeGitData(state.rawData, inputs.hiddenRepos),
+                organizedHiddenRepos: inputs.hiddenRepos,
+            });
+        }
+
         const latestData: PullRequestsByOwner =
             (offlineModeUseMockResponse
                 ? (getGitAdapterGlobalVars().mockResponse as PullRequestsByOwner)
-                : undefined) || (state.data ? organizeGitData(state.data, inputs.hiddenRepos) : {});
+                : undefined) ||
+            state.data ||
+            {};
 
         const allOrgNames = Object.keys(latestData).sort();
 
