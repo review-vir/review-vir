@@ -1,3 +1,4 @@
+import {check} from '@augment-vir/assert';
 import {omitObjectKeys} from '@augment-vir/common';
 import {
     countChainedPullRequests,
@@ -28,7 +29,7 @@ import {
     ViraRelativeTime,
     ViraSize,
 } from 'vira';
-import type {GitServiceName} from '../../../../data/all-adapters.js';
+import type {AllServiceGitData, GitServiceName} from '../../../../data/all-adapters.js';
 import {
     GitDataLoader,
     GitDataUpdated,
@@ -61,6 +62,8 @@ export const VirCodeReview = defineElement<{
     secretEncryptionKey: string;
     router: Readonly<ReviewVirRouter>;
     currentRoute: Readonly<ReviewVirFullRoute>;
+    /** HTML URLs of repos whose pull requests should be hidden. */
+    hiddenRepos: ReadonlyArray<string>;
 }>()({
     tagName: 'vir-code-review',
     styles: css`
@@ -118,6 +121,9 @@ export const VirCodeReview = defineElement<{
             errorMessage: undefined as string | undefined,
             pausedAdapters: {} as Partial<Record<GitServiceName, PausedAdapter>>,
             data: undefined as undefined | PullRequestsByOwner,
+            /** Kept so a change to `hiddenRepos` can re-organize without waiting for an update. */
+            rawData: undefined as undefined | Readonly<AllServiceGitData>,
+            organizedHiddenRepos: [] as ReadonlyArray<string>,
             updateTime: undefined as undefined | FullDate,
             isUpdating: true,
             showCopiedSuccess: false,
@@ -154,7 +160,9 @@ export const VirCodeReview = defineElement<{
         gitLoader.listen(GitDataUpdated, (event) => {
             updateState({
                 isUpdating: Object.values(gitLoader.updatesInProgress).includes(true),
-                data: organizeGitData(event.detail.data),
+                data: organizeGitData(event.detail.data, inputs.hiddenRepos),
+                rawData: event.detail.data,
+                organizedHiddenRepos: inputs.hiddenRepos,
                 updateTime: getEarliestUpdateTime(event.detail.data),
             });
         });
@@ -174,6 +182,13 @@ export const VirCodeReview = defineElement<{
         });
     },
     render({state, inputs, dispatch, updateState}) {
+        if (state.rawData && !check.jsonEquals(inputs.hiddenRepos, state.organizedHiddenRepos)) {
+            updateState({
+                data: organizeGitData(state.rawData, inputs.hiddenRepos),
+                organizedHiddenRepos: inputs.hiddenRepos,
+            });
+        }
+
         const latestData: PullRequestsByOwner =
             (offlineModeUseMockResponse
                 ? (getGitAdapterGlobalVars().mockResponse as PullRequestsByOwner)
