@@ -1,6 +1,6 @@
 {
     "name": "@review-vir/github-adapter",
-    "version": "3.1.9",
+    "version": "3.1.10",
     "description": "The official GitHub adapter for review-vir.",
     "keywords": [
         "github",
@@ -36,25 +36,25 @@
         "test:update": "npm test update"
     },
     "dependencies": {
-        "@augment-vir/assert": "^32.5.0",
-        "@augment-vir/common": "^32.5.0",
-        "@review-vir/adapter-core": "^3.1.9",
-        "@review-vir/common": "^3.1.9",
-        "date-vir": "^9.4.0",
-        "object-shape-tester": "^6.15.1",
-        "type-fest": "^5.10.0"
+        "@augment-vir/assert": "^32.7.2",
+        "@augment-vir/common": "^32.7.2",
+        "@review-vir/adapter-core": "^3.1.10",
+        "@review-vir/common": "^3.1.10",
+        "date-vir": "^9.4.1",
+        "object-shape-tester": "^6.15.3",
+        "type-fest": "^6.0.3"
     },
     "devDependencies": {
-        "@augment-vir/test": "^32.5.0",
-        "@augment-vir/web": "^32.5.0",
-        "@web/dev-server-esbuild": "^2.0.0",
-        "@web/test-runner": "^1.0.0",
-        "@web/test-runner-commands": "^1.0.1",
-        "@web/test-runner-playwright": "^1.0.0",
-        "@web/test-runner-visual-regression": "^1.0.1",
+        "@augment-vir/test": "^32.7.2",
+        "@augment-vir/web": "^32.7.2",
+        "@web/dev-server-esbuild": "^2.0.1",
+        "@web/test-runner": "^1.0.1",
+        "@web/test-runner-commands": "^1.1.0",
+        "@web/test-runner-playwright": "^1.0.2",
+        "@web/test-runner-visual-regression": "^1.0.2",
         "istanbul-smart-text-reporter": "^1.1.5",
         "typescript": "^6.0.3",
-        "vite": "^8.3.4"
+        "vite": "^8.4.0"
     },
     "engines": {
         "node": ">=22"

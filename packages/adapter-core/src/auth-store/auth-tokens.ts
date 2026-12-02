@@ -21,9 +21,7 @@ export function assertValidAuthToken(
     input: unknown,
     serviceName: string,
 ): asserts input is AuthToken {
-    assertValidShape(input, authTokenShape, {
-        allowExtraKeys: true,
-    });
+    assertValidShape(input, authTokenShape);
     if (!input.authTokenName) {
         throw new AuthTokenValidationError('Empty auth token name', serviceName);
     } else if (!input.authTokenSecret) {

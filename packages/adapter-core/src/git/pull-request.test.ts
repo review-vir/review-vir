@@ -5,8 +5,6 @@ import {mockPullRequest} from './pull-request.mock.js';
 
 describe('PullRequest', () => {
     it('matches shape', () => {
-        assertValidShape(mockPullRequest, pullRequestShape, {
-            allowExtraKeys: true,
-        });
+        assertValidShape(mockPullRequest, pullRequestShape);
     });
 });

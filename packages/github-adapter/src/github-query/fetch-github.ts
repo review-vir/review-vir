@@ -114,9 +114,7 @@ async function fetchMergeStateStatus({
         );
     }
     const data: unknown = await response.json();
-    assertValidShape(data, githubRestPullRequestShape, {
-        allowExtraKeys: true,
-    });
+    assertValidShape(data, githubRestPullRequestShape);
 
     return checkWrap.isEnumValue(data.mergeable_state.toUpperCase(), GithubMergeStateStatus);
 }

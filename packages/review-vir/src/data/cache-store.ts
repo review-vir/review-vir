@@ -20,9 +20,7 @@ export async function savePullRequestDataCache(
     data: ReadonlyArray<Readonly<GitData>>,
 ) {
     data.forEach((dataEntry) => {
-        assertValidShape(dataEntry, gitDataShape, {
-            allowExtraKeys: true,
-        });
+        assertValidShape(dataEntry, gitDataShape);
     });
 
     const client = await cacheClientPromise;

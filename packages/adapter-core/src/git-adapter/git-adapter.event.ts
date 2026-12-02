@@ -1,6 +1,5 @@
 import {type PartialWithUndefined, type Values} from '@augment-vir/common';
 import {type FullDate} from 'date-vir';
-import {type RequireExactlyOne} from 'type-fest';
 import {defineTypedCustomEvent, defineTypedEvent} from 'typed-event-target';
 import {type GitData} from '../git/git-data.js';
 
@@ -10,10 +9,14 @@ export enum GitUpdatesStoppedReason {
 }
 
 export class GitUpdateDoneEvent extends defineTypedCustomEvent<
-    RequireExactlyOne<{
-        error: Error;
-        data: GitData[];
-    }>
+    | {
+          error: Error;
+          data?: never;
+      }
+    | {
+          data: GitData[];
+          error?: never;
+      }
 >()('git-update-done') {}
 export class GitUpdateStartEvent extends defineTypedEvent('git-update-start') {}
 export class GitUpdateSkippedEvent extends defineTypedEvent('git-update-skipped') {}

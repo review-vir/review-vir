@@ -80,9 +80,7 @@ export async function fetchGithubGraphql<ResponseShape extends Shape>({
             if (responseJson.errors) {
                 responseJson.errors.forEach((error: unknown) => {
                     try {
-                        assertValidShape(error, githubGraphqlErrorShape, {
-                            allowExtraKeys: true,
-                        });
+                        assertValidShape(error, githubGraphqlErrorShape);
                     } catch (shapeError) {
                         if (shapeError instanceof ShapeMismatchError) {
                             log.error(
@@ -107,9 +105,7 @@ export async function fetchGithubGraphql<ResponseShape extends Shape>({
             const data = responseJson.data;
 
             try {
-                assertValidShape(data, responseShape, {
-                    allowExtraKeys: true,
-                });
+                assertValidShape(data, responseShape);
             } catch (shapeError) {
                 if (shapeError instanceof ShapeMismatchError) {
                     log.error(

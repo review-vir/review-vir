@@ -45,9 +45,7 @@ export async function loadSettings() {
 export async function saveSettings(
     newSettings: Readonly<Omit<AppSettings, 'authTokens'>>,
 ): Promise<void> {
-    assertValidShape(newSettings, nonTokenSettingsShape, {
-        allowExtraKeys: true,
-    });
+    assertValidShape(newSettings, nonTokenSettingsShape);
     const client = await settingsClientPromise;
     await client.set.savedSettings(newSettings);
 }

@@ -5,8 +5,6 @@ import {mockGitUser} from './git-user.mock.js';
 
 describe('GitUser', () => {
     it('has proper shape', () => {
-        assertValidShape(mockGitUser, gitUserShape, {
-            allowExtraKeys: true,
-        });
+        assertValidShape(mockGitUser, gitUserShape);
     });
 });

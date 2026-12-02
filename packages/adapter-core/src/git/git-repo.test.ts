@@ -16,8 +16,6 @@ describe('GitRepo', () => {
             },
         };
 
-        assertValidShape(exampleGitRepo, gitRepoShape, {
-            allowExtraKeys: true,
-        });
+        assertValidShape(exampleGitRepo, gitRepoShape);
     });
 });

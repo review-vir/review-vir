@@ -5,8 +5,6 @@ import {githubSearchShape} from './graphql-query.js';
 
 describe('GithubSearch', () => {
     it('matches a real response', () => {
-        assertValidShape(mockGithubSearch, githubSearchShape, {
-            allowExtraKeys: true,
-        });
+        assertValidShape(mockGithubSearch, githubSearchShape);
     });
 });

@@ -66,11 +66,7 @@ async function migrateLegacyAuthTokens(secretEncryptionKey: string): Promise<voi
                     publicInitVector: legacyEncryptedToken.publicInitVector,
                 });
                 const authToken: unknown = JSON.parse(decryptedJson);
-                if (
-                    !checkValidShape(authToken, authTokenShape, {
-                        allowExtraKeys: true,
-                    })
-                ) {
+                if (!checkValidShape(authToken, authTokenShape)) {
                     continue;
                 }
                 reEncryptedTokens.push(
@@ -130,11 +126,7 @@ async function decryptToken(
 
     const authToken = JSON.parse(decryptedJson);
 
-    return checkValidShape(authToken, authTokenShape, {
-        allowExtraKeys: true,
-    })
-        ? authToken
-        : undefined;
+    return checkValidShape(authToken, authTokenShape) ? authToken : undefined;
 }
 
 export async function loadServiceAuthTokens({
